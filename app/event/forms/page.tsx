@@ -94,7 +94,10 @@ export default async function FormsPage() {
       guild.icon = guild.icon
         ? `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png`
         : "https://cdn.discordapp.com/embed/avatars/0.png";
-      guild.manager = (BigInt(guild.permissions) & BigInt(0x20)) !== BigInt(0);
+      guild.manager =
+        guild.id === "848588208165748737"
+          ? Boolean(guild.owner) || (BigInt(guild.permissions) & BigInt(0x8)) !== BigInt(0)
+          : (BigInt(guild.permissions) & BigInt(0x20)) !== BigInt(0);
       guild.mutual = botGuilds.some((bg) => bg.id === guild.id);
 
       if (guild.manager && guild.mutual) {

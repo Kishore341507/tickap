@@ -227,6 +227,7 @@ export default async function ServerEvents({
             Past ({closedEvents.length})
           </TabsTrigger>
 
+          {id !== "848588208165748737" && (
           <TabsTrigger
             value="Forms"
             className="rounded-md px-3.5 py-1.5 text-xs font-medium data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs transition-all"
@@ -234,6 +235,7 @@ export default async function ServerEvents({
             <FileText className="mr-1.5 h-3.5 w-3.5 opacity-70" />
             Forms ({forms.length})
           </TabsTrigger>
+          )}
         </TabsList>
 
         {/* Upcoming Events Tab Content */}
